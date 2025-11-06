@@ -1,0 +1,10 @@
+---
+- name: delete a git from every server
+  hosts: all
+  tasks:
+    - name: delete a git from every server
+      apt:
+        name: "{{name}}"
+        state: "{{state}}"
+        update_cache: "{{update_cache}}"
+...

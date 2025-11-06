@@ -1,0 +1,24 @@
+---
+- name: create a tags inside this playbook
+  hosts: all
+  become: yes
+  gather_facts: false
+  tasks:
+    - name: create a new user in ubuntu server
+      user:
+        name: Tom
+        home: /home/ubuntu
+        shell: /bin/bash
+        state: present
+      tags: tom_user
+    - name: install tree software inside this os
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+      tags: tree_software
+    - name: copy the file from control node to some other node
+      copy:
+        src: tomcat-users.xml
+        dest: /home/ubuntu
+...

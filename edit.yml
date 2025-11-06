@@ -1,0 +1,6 @@
+---
+- name: edit the apache folder
+  copy:
+    content: "this is jobair ansari that he have complete knowledge of ansible" 
+    dest: /var/www/html/index.html
+...

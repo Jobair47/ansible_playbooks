@@ -1,0 +1,25 @@
+---
+- name: Example using block and rescue
+  hosts: all
+  become: yes
+  tasks:
+    - block:
+        - name: Try to install an invalid package
+          apt:
+            name: notarealpackage
+            state: present
+
+        - name: Print success message
+          debug:
+            msg: "Package installed successfully!"
+
+      rescue:
+        - name: Handle the error if installation fails
+          debug:
+            msg: "Installation failed! Taking recovery action."
+
+      always:
+        - name: This will always run (cleanup step)
+          debug:
+            msg: "Cleanup complete, moving on..."
+...

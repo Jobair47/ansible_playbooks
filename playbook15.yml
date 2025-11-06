@@ -1,0 +1,53 @@
+---
+- name: install tomcat10 and tomcat10-admin and copy user.xml into tomcat then change the port number then restart then check server respond or not
+  hosts: all
+  become: yes
+  tasks:
+    #- name: uninstall tomcat10 and tomcat10-admin
+    # apt:
+    #   name: "{{ item.a }}"
+    #    state: "{{item.b}}"
+    #   update_cache: "{{item.c}}"
+    # with_items:
+    #   - { a: tomcat10, b: absent, c: yes }
+    #   - { a: tomcat10-admin, b: absent, c: no }
+
+    - name: install tomcat10 and tomcat10-admin
+      apt:
+        name: "{{ item.a }}"
+        state: "{{item.b}}"
+        update_cache: "{{item.c}}"
+      with_items:
+        - { a: tomcat10, b: present, c: yes }
+        - { a: tomcat10-admin, b: present, c: no }
+
+    - name: copy the tomcat10-user.xml file
+      copy:
+        src: tomcat-users.xml
+        dest: /etc/tomcat10/tomcat-users.xml
+      notify: restarted tomcat apllication
+
+    - name: change the port number
+      replace:
+        regexp: 8080
+        replace: 9090
+        path: /etc/tomcat10/server.xml
+
+  handlers:          
+    - name: restarted tomcat apllication
+      service:
+        name: tomcat10
+        state: restarted
+    - name: pause for the 30 seconds
+
+      pause:
+        seconds: 30
+
+    - name: check the tomcat10 and tomcat10-admin server response or not
+      uri:
+        url: "{{item}}"
+        status_code: 200
+      with_items:
+        - http://54.209.251.44
+        - http://13.220.53.235
+...                                 

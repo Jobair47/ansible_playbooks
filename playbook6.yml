@@ -1,0 +1,28 @@
+---
+- name: install apache2 in the all the server
+  hosts: all
+  tasks:
+    - name: install apache2 webserver on all server
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+    - name: edit the server content
+      copy:
+        content: "Jobair"
+        dest: /var/www/html/index.html
+    - name: server restart
+      service:
+        name: apache2
+        state: restarted
+
+    - name: check the responce its working or not
+      uri:
+        url: http://34.228.112.78
+        status_code: 200
+    - name: check server2 responce  its working or not
+      uri:
+        url: http://54.91.120.10
+        status_code: 200
+...          
+        

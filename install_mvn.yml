@@ -1,0 +1,7 @@
+---
+- name: this is child playbook
+  apt:
+    name: maven
+    state: present
+    update_cache: yes
+...

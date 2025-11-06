@@ -1,0 +1,50 @@
+---
+- name: create a user named sona and handle errors
+  hosts: all
+  become: yes
+
+  tasks:
+    - block:
+        - name: show details of existing file
+          stat:
+            path: /home/ubuntu/endless
+          register: end
+
+        - name: print all information of 'end'
+          debug:
+            var: end
+
+        - name: create user sona
+          user:
+            name: sona
+            state: present
+            comment: "this is a random user"
+            home: /home/ubuntu
+            shell: /bin/bash
+            password: jobair123
+
+      rescue:
+        - name: show details of another file if error occurs
+          stat:
+            path: /home/ubuntu/fire
+          register: fi
+
+        - name: print all information of 'fi'
+          debug:
+            var: fi
+
+        - name: create user sona (in rescue)
+          user:
+            name: sona
+            state: present
+            comment: "this is a random user"
+            home: /home/ubuntu
+            shell: /bin/bash
+            password: jobair123
+
+      always:
+        - name: message for people to understand concept
+          debug:
+            msg: "Lazy man go on ChatGPT and search about it 😄"
+...
+

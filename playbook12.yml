@@ -1,0 +1,15 @@
+---
+- name: install git maven and tomcat software 
+  hosts: all
+  become: yes 
+  vars:
+    name: git
+    state: present
+    update_chache: yes
+  tasks:
+   - name: install multiple software
+     apt:
+       name: "{{ name }}"
+       state: "{{ state }}"
+       update_cache: "{{ update_chache }}"
+...

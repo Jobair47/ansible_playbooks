@@ -1,0 +1,9 @@
+---
+- name: this is parent playbook
+  hosts: all
+  become: yes
+  tasks:
+    - name: call all the children playbook
+      include_tasks: "{{item}}"
+      loop:
+        - install_mvn.yml

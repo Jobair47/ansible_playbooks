@@ -1,0 +1,14 @@
+---
+- name: this is parent playbook
+  hosts: all
+  become: yes
+  tasks:
+    - name: call the all children playbook by parent playbook
+      include_tasks: "{{item}}"
+      loop:
+         - install_apache2.yml
+         - edit.yml
+         - restart.yml
+         - uri_response.yml
+
+...

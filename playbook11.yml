@@ -1,0 +1,15 @@
+---
+- name: install multiple aplication
+  hosts: all
+  become: yes
+  tasks:
+    - name: install git
+      apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: yes
+      with_items:
+        - git
+        - maven
+        - tree
+...

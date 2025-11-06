@@ -1,0 +1,36 @@
+---
+- name: install tomcat10 and tomcat10-admin
+  hosts: all
+  tasks:
+    - name: install tomcat10 and tomcat10-admin
+      apt:
+        name: 
+          - tomcat10
+          - tomcat10-admin
+        state: present
+        update_cache: yes
+    - name: add customize file in tomcat10
+      copy:
+        src: tomcat-users.xml
+        dest: /etc/tomcat10/tomcat-users.xml
+    - name: replace the port number
+      replace:
+        regexp: 8080
+        replace: 9090
+        path: /etc/tomcat10/server.xml
+    - name: restarted a tomcat10 service
+      service:
+        name: tomcat10
+        state: restarted
+    - name: pause for 30 seconds
+      pause:
+        seconds: 30
+    - name: check the url working or not
+      uri:
+        url: http://98.90.200.161:9090
+        status_code: 200
+    - name: checking the url working or not
+      uri:
+        url: http://3.93.164.170:9090
+        status_code: 200
+... 

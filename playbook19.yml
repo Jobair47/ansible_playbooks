@@ -1,0 +1,21 @@
+---
+- name: check the when condition how its work
+  hosts: all
+  become: yes
+  tasks:
+    - name: create a file with help of stat module
+      stat:
+        path: /home/ubuntu/jobair
+      register: jo
+    - name: print all the information of jobair that is collected in jo variable
+      debug:
+        var: jo
+    - name: create jobair folder inside the all the server
+      file:
+        name: /home/ubuntu/Tanduri
+        state: touch
+        mode: 0777
+        owner: ubuntu
+        group: ubuntu
+      when: jo.stat.exists == true 
+... 

@@ -1,0 +1,10 @@
+---
+- name: check response of server
+  uri:
+    url: "{{item}}"
+    status_code: 200
+  loop:
+    - http://172.31.30.138
+    - http://172.31.21.77
+...
+

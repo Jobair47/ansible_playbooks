@@ -1,0 +1,19 @@
+---
+- name: install a package based on package name
+  hosts: all
+  become: yes
+  gather_facts: true
+  tasks:
+    - name: install tree package
+      apt:
+        name: tree
+        state: present
+        update_cache: yes
+      when: ansible_distribution == "Ubuntu"
+    - name: install tree package 
+      yum:
+        name: tree
+        state: present
+        update_cache: yes
+      when: ansible_distribution == "RedHat"
+...

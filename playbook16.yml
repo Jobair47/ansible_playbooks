@@ -1,0 +1,21 @@
+---
+- name: install apache2
+  hosts: all
+  become: yes
+  tasks:
+    - name: install apache2 on all the server
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+    - name: copy the some content
+      copy:
+        src: tomcat-users.xml
+        dest: /etc/apache2/tomcat-users.xml
+      notify: restarted apache2 server
+  handlers:
+    - name: restarted apache2 server
+      service:
+        name: apache2
+        state: restarted
+...

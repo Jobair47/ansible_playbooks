@@ -1,0 +1,21 @@
+---
+- name: crate a file just for curiosity
+  hosts: all
+  become: yes
+  tasks:
+    - name: create a user just for curiosity
+      user:
+        name: rina
+        password: rina
+        uid: 1002 
+        shell: /bin/bash
+        comment: 'this is rina user and i give full authority to preform all kind of work'
+        home: /home/ubuntu/myfolder
+    - name: crete a file
+      file:
+        path: /home/ubuntu/myfolder
+        state: directory
+        mode: 0700
+        owner: rina
+        group: job
+...

@@ -1,0 +1,12 @@
+---
+- name: Test color output
+  hosts: all
+  tasks:
+    - name: List files with colors
+      shell: ls --color=always
+      register: ls_output
+
+    - name: Show ls output
+      debug:
+        msg: "{{ ls_output.stdout }}"
+...
